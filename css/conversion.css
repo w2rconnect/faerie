@@ -227,18 +227,47 @@
   background: var(--line);
 }
 
+.faq-block {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  margin: 104px 0 0;
+}
+.faq-block .faq-head {
+  position: sticky;
+  top: 104px;
+  margin: 0;
+}
 .faq-list {
-  max-width: 780px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  counter-reset: faq;
 }
 .faq-item {
+  position: relative;
+  counter-increment: faq;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 14px;
   transition: border-color 0.25s;
+}
+.faq-item::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--btn-grad);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s var(--ease-out);
+}
+.faq-item[open]::before {
+  transform: scaleY(1);
 }
 .faq-item[open] {
   border-color: var(--accent-line);
@@ -248,13 +277,22 @@
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
   font-family: var(--font-display);
   font-size: 15.5px;
   font-weight: 700;
   border-radius: 14px;
+}
+.faq-item summary::before {
+  content: counter(faq, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--action);
+}
+.faq-item summary svg {
+  margin-left: auto;
 }
 .faq-item summary::-webkit-details-marker {
   display: none;
@@ -344,30 +382,4 @@
   gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: clamp(20px, 2.6vh, 30px);
-}
-.cta-trust {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.cta-trust-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--text-2);
-}
-.cta-trust-item svg {
-  flex-shrink: 0;
-  color: var(--accent);
-}
-.circuit-cta {
-  bottom: 15%;
-  left: 0;
-  z-index: 0;
-  width: min(420px, 32vw);
-  transform: scaleY(-1);
 }
