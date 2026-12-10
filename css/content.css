@@ -411,6 +411,17 @@
   background: var(--bg);
   --frame-w: min(1280px, 92vw, calc((88vh - 46px) * 2.108));
 }
+.stage-bg {
+  display: none;
+}
+.js-cam .stage.is-playing .stage-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 .js-cam .stage.is-playing .stage-nav {
   animation: stageBarIn 0.55s var(--ease-out) 0.12s backwards;
 }
