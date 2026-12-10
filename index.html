@@ -27,6 +27,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -97,7 +98,7 @@
           </li>
           <li>
             <a href="https://w2rconnect.app/register" class="nav-cta"
-              >Testar grátis</a
+              >Começar grátis</a
             >
           </li>
         </ul>
@@ -119,34 +120,39 @@
       role="dialog"
       aria-modal="true"
       aria-label="Menu de navegação"
+      data-lenis-prevent
     >
-      <p class="mob-eyebrow"><span class="node"></span>Navegação</p>
+      <div class="sec-bg" aria-hidden="true">
+        <div class="intro-aura"><i></i><i></i></div>
+        <div class="intro-grid"></div>
+      </div>
       <div class="mob-links">
-        <a href="#beneficios"><span class="idx">01</span>Benefícios</a>
-        <a href="#produto"><span class="idx">02</span>Produto</a>
-        <a href="#funcionalidades"
-          ><span class="idx">03</span>Funcionalidades</a
-        >
-        <a href="#planos"><span class="idx">04</span>Planos</a>
-        <a href="#confianca"><span class="idx">05</span>Confiança</a>
+        <a href="#beneficios">
+          <span class="mob-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span class="mob-txt"><strong>Benefícios</strong><small>Menos digitação em cada processo</small></span>
+        </a>
+        <a href="#produto">
+          <span class="mob-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg></span>
+          <span class="mob-txt"><strong>Produto</strong><small>O processo etapa por etapa</small></span>
+        </a>
+        <a href="#funcionalidades">
+          <span class="mob-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span class="mob-txt"><strong>Funcionalidades</strong><small>Leitura, documentos e envio ao banco</small></span>
+        </a>
+        <a href="#planos">
+          <span class="mob-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span>
+          <span class="mob-txt"><strong>Planos</strong><small>7 dias grátis, sem cartão</small></span>
+        </a>
+        <a href="#confianca">
+          <span class="mob-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.300-7 10-4-1.700-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="mob-txt"><strong>Confiança</strong><small>Quem usa e perguntas frequentes</small></span>
+        </a>
       </div>
       <div class="mob-btn-row">
-        <a href="https://w2rconnect.app/login" class="mob-btn-entrar">Entrar</a>
         <a href="https://w2rconnect.app/register" class="mob-btn-cta"
-          >Testar grátis<svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-          >
-            <path
-              d="M3 8h10M9 4l4 4-4 4"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            /></svg
-        ></a>
+          >Começar grátis</a
+        >
+        <a href="https://w2rconnect.app/login" class="mob-btn-entrar">Entrar</a>
       </div>
     </div>
 
@@ -286,15 +292,8 @@
               ><span class="btn-flip"
                 ><span>Ver o sistema</span
                 ><span aria-hidden="true">Ver o sistema</span></span
-              ><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
+              ></a
+            >
           </div>
         </div>
 
@@ -469,6 +468,12 @@
     </section>
 
     <section class="t-dark layer" id="produto">
+      <div class="sec-bg" aria-hidden="true">
+        <div class="sec-bg-view">
+          <div class="intro-aura"><i></i><i></i></div>
+          <div class="intro-grid"></div>
+        </div>
+      </div>
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -482,6 +487,10 @@
           <div class="sec-rule" aria-hidden="true"></div>
         </header>
         <div class="stage" id="stage">
+          <div class="stage-bg" aria-hidden="true">
+            <div class="intro-aura"><i></i><i></i></div>
+            <div class="intro-grid"></div>
+          </div>
           <div class="stage-view">
             <div class="stage-nav">
               <span class="stage-nav-step">Esteira do processo</span>
@@ -1104,6 +1113,12 @@
     </section>
 
     <section class="t-dark layer" id="planos">
+      <div class="sec-bg" aria-hidden="true">
+        <div class="sec-bg-view">
+          <div class="intro-aura"><i></i><i></i></div>
+          <div class="intro-grid"></div>
+        </div>
+      </div>
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -1224,15 +1239,7 @@
               ><span class="btn-flip"
                 ><span>Começar grátis</span
                 ><span aria-hidden="true">Começar grátis</span></span
-              ><svg width="17" height="17" viewBox="0 0 18 18" fill="none">
-                <path
-                  d="M3 9h12M10 4l5 5-5 5"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
+              ></a>
             <div class="plan-note">Acesso imediato. Cancele quando quiser.</div>
           </div>
         </div>
@@ -1606,15 +1613,7 @@
             ><span class="btn-flip"
               ><span>Falar com a gente</span
               ><span aria-hidden="true">Falar com a gente</span></span
-            ><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M3 8h10M9 4l4 4-4 4"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              /></svg
-          ></a>
+            ></a>
         </div>
       </div>
     </section>
@@ -1641,15 +1640,7 @@
               ><span class="btn-flip"
                 ><span>Criar conta grátis</span
                 ><span aria-hidden="true">Criar conta grátis</span></span
-              ><svg width="17" height="17" viewBox="0 0 18 18" fill="none">
-                <path
-                  d="M3 9h12M10 4l5 5-5 5"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
+              ></a>
             <a href="#produto" class="btn btn-ghost"
               ><span class="btn-flip"
                 ><span>Ver o sistema</span

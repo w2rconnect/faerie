@@ -203,25 +203,9 @@
   box-shadow:
     0 30px 70px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 var(--line);
-  animation: sheetIn 1s var(--ease-out) backwards;
 }
-.sheet:nth-child(2) .sheet-face {
-  animation-delay: 0.08s;
-}
-.sheet:nth-child(3) .sheet-face {
-  animation-delay: 0.32s;
-}
-.sheet:nth-child(4) .sheet-face {
-  animation-delay: 0.16s;
-}
-.sheet:nth-child(5) .sheet-face {
-  animation-delay: 0.24s;
-}
-@keyframes sheetIn {
-  from {
-    opacity: 0;
-    translate: 0 60px;
-  }
+.js-anim .sheet-face {
+  opacity: 0;
 }
 .sheet-face::before {
   content: '';

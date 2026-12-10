@@ -198,6 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function startAnimations() {
     if (!animOn) return;
+    initSheetsIn();
     var fontsReady = Promise.race([
       document.fonts && document.fonts.ready
         ? document.fonts.ready
@@ -217,6 +218,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   startAnimations();
+
+  function initSheetsIn() {
+    var delays = [0, 0.08, 0.32, 0.16, 0.24];
+    gsap.fromTo(
+      '.sheet-face',
+      { opacity: 0, y: 60 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: 'power3.out',
+        delay: function (i) {
+          return delays[i];
+        },
+      }
+    );
+  }
 
   function aboveFold(el) {
     return (

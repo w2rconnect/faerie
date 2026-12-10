@@ -69,10 +69,6 @@
     grid-column: 2;
     width: 132px;
   }
-  section.layer::before {
-    -webkit-mask-size: 200px 153px;
-    mask-size: 200px 153px;
-  }
   .features-grid {
     grid-template-columns: 1fr;
   }
@@ -126,7 +122,11 @@
     padding: 0 5%;
   }
   .nav-tagline {
-    font-size: 8px;
+    display: none;
+  }
+  .nav-brand {
+    font-size: 17px;
+    margin-bottom: 0;
   }
   .nav-logo img {
     height: 26px;
@@ -138,23 +138,7 @@
     width: 19px;
   }
   .nav-mobile-menu {
-    padding: 84px 5% calc(24px + env(safe-area-inset-bottom, 0px));
-  }
-  .mob-eyebrow {
-    margin-bottom: 16px;
-  }
-  .mob-links a {
-    font-size: 18px;
-    padding: 18px 0;
-    gap: 12px;
-  }
-  .mob-btn-row {
-    gap: 10px;
-    padding-top: 28px;
-  }
-  .mob-btn-row a {
-    font-size: 15px;
-    padding: 14px;
+    padding-top: 76px;
   }
   .footer-links {
     gap: 8px 22px;
@@ -167,8 +151,12 @@
   .btn {
     width: 100%;
   }
+  .hero-actions {
+    flex-direction: column;
+    width: min(100%, 264px);
+  }
   .hero-actions .btn {
-    width: 100%;
+    padding: 12px 20px;
   }
   .cta-actions .btn {
     width: 100%;
