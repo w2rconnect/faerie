@@ -25,6 +25,16 @@ document.addEventListener('DOMContentLoaded', function () {
     );
   };
 
+  var introQuery = '(min-height: 560px)';
+  var introEnd = 0;
+  var hasIntro =
+    animOn && !!document.getElementById('intro') && matchMedia(introQuery).matches;
+  if (hasIntro) {
+    document.querySelectorAll('.hero [data-intro]').forEach(function (el) {
+      el.removeAttribute('data-intro');
+    });
+  }
+
   var lenis = null;
   var progress = document.querySelector('.scroll-progress');
   var nav = document.getElementById('nav');
@@ -58,7 +68,9 @@ document.addEventListener('DOMContentLoaded', function () {
         'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     if (!nav) return;
     nav.classList.toggle('scrolled', y > 40);
-    if (navLock) {
+    nav.classList.toggle('at-hero', y < introEnd + 120);
+    if (navLock || y < introEnd + navH) {
+      navDown = false;
       lastY = y;
     } else if (Math.abs(y - lastY) > 8) {
       navDown = y > lastY && y > navH;
@@ -184,10 +196,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   })();
 
-  var animStarted = false;
   function startAnimations() {
-    if (!animOn || animStarted) return;
-    animStarted = true;
+    if (!animOn) return;
     var fontsReady = Promise.race([
       document.fonts && document.fonts.ready
         ? document.fonts.ready
@@ -197,72 +207,16 @@ document.addEventListener('DOMContentLoaded', function () {
       }),
     ]);
     fontsReady.then(function () {
+      initHeroIntro();
       initTextReveal();
       initBatchReveal();
       initIntroBits();
       initParallax();
       initHowLine();
-      initTrail();
-      initCircuits();
       ScrollTrigger.refresh();
     });
   }
-  (function () {
-    var pre = document.getElementById('preloader');
-    if (!animOn || !pre) {
-      if (pre) pre.remove();
-      startAnimations();
-      return;
-    }
-    var seen = /[?&]nointro/.test(location.search);
-    try {
-      seen = seen || sessionStorage.getItem('w2r_intro') === '1';
-    } catch (err) {}
-    var count = document.getElementById('preCount');
-    var fill = document.getElementById('preFill');
-    if (seen) {
-      pre.remove();
-      startAnimations();
-      return;
-    }
-    try {
-      sessionStorage.setItem('w2r_intro', '1');
-    } catch (err) {}
-    var state = { v: 0 };
-    if (lenis) lenis.stop();
-    function finishIntro() {
-      if (pre.parentNode) pre.remove();
-      if (lenis) lenis.start();
-      startAnimations();
-    }
-    var safety = setTimeout(function () {
-      tl.kill();
-      finishIntro();
-    }, 5000);
-    var tl = gsap.timeline({
-      onComplete: function () {
-        clearTimeout(safety);
-        if (pre.parentNode) pre.remove();
-        if (lenis) lenis.start();
-      },
-    });
-    tl.to(state, {
-      v: 100,
-      duration: 1.3,
-      ease: 'power2.inOut',
-      onUpdate: function () {
-        var n = Math.round(state.v);
-        if (count) count.textContent = n + '%';
-        if (fill) fill.style.transform = 'scaleX(' + n / 100 + ')';
-      },
-    });
-    tl.add(startAnimations, '-=0.15');
-    tl.to(
-      pre,
-      { yPercent: -100, duration: 0.85, ease: 'power4.inOut' },
-      '+=0.05'
-    );
-  })();
+  startAnimations();
 
   function aboveFold(el) {
     return (
@@ -276,41 +230,39 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: el,
       start: 'top bottom',
       end: 'clamp(' + playAt + ')',
-      toggleActions: 'none play none reverse',
+      toggleActions: 'none play none none',
     };
-  }
-  function splitAndReveal(el, dur, stag) {
-    gsap.set(el, { autoAlpha: 1 });
-    var st = el.closest('.hero') ? null : revealTrigger(el, 'top 85%');
-    SplitText.create(el, {
-      type: 'lines',
-      mask: 'lines',
-      autoSplit: true,
-      linesClass: 'gsap-line',
-      onSplit: function (self) {
-        return gsap.from(self.lines, {
-          yPercent: 115,
-          duration: dur,
-          stagger: stag,
-          ease: 'power3.out',
-          scrollTrigger: st,
-        });
-      },
-    });
   }
   function initTextReveal() {
     document
-      .querySelectorAll('h1, h2, .sec-desc, .hero-subtitle, .cta-desc')
+      .querySelectorAll('.sec-title, .cta-title')
       .forEach(function (el) {
-        if (isIgnored(el) && !el.classList.contains('hero-subtitle'))
-          return;
-        var isHeading = el.tagName === 'H1' || el.tagName === 'H2';
-        splitAndReveal(
-          el,
-          isHeading ? 0.9 : 0.7,
-          isHeading ? 0.09 : 0.05
-        );
+        wordsReveal(el, 'top 88%', 'clamp(top 48%)');
       });
+    document.querySelectorAll('.sec-desc, .cta-desc').forEach(function (el) {
+      gsap.from(el, {
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power1.out',
+        scrollTrigger: revealTrigger(el, 'top 85%'),
+      });
+    });
+  }
+
+  function wordsReveal(el, start, end) {
+    var split = SplitText.create(el, { type: 'words' });
+    var vars = { opacity: 1, ease: 'none', stagger: 0.12 };
+    if (aboveFold(el)) {
+      vars.duration = 0.5;
+    } else {
+      vars.scrollTrigger = {
+        trigger: el,
+        start: start,
+        end: end,
+        scrub: 0.5,
+      };
+    }
+    gsap.fromTo(split.words, { opacity: 0.14 }, vars);
   }
 
   function initBatchReveal() {
@@ -330,15 +282,6 @@ document.addEventListener('DOMContentLoaded', function () {
         clearProps: 'transform',
       });
     }
-    function hide(batch) {
-      gsap.to(batch, {
-        y: 36,
-        autoAlpha: 0,
-        duration: 0.4,
-        ease: 'power2.in',
-        overwrite: true,
-      });
-    }
     var intro = items.filter(aboveFold);
     var onScroll = items.filter(function (el) {
       return !aboveFold(el);
@@ -349,19 +292,19 @@ document.addEventListener('DOMContentLoaded', function () {
       start: 'top bottom',
       end: 'clamp(top 88%)',
       onLeave: show,
-      onLeaveBack: hide,
     });
   }
 
   function initIntroBits() {
-    gsap.from('#nav', {
-      y: -18,
-      autoAlpha: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      delay: 0.1,
-      clearProps: 'all',
-    });
+    if (!hasIntro)
+      gsap.from('#nav', {
+        y: -18,
+        autoAlpha: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        delay: 0.1,
+        clearProps: 'all',
+      });
     gsap.from('[data-intro]', {
       y: 26,
       autoAlpha: 0,
@@ -404,117 +347,234 @@ document.addEventListener('DOMContentLoaded', function () {
     var items = Array.prototype.slice.call(
       steps.querySelectorAll('.how-step')
     );
-    var vertical = function () {
-      return matchMedia('(max-width:860px)').matches;
+    var setProgress = function (p) {
+      steps.style.setProperty('--p', p);
+      items.forEach(function (step, i) {
+        if (p > 0 && p >= i / (items.length - 1) - 0.02) step.classList.add('lit');
+      });
     };
+    steps.style.setProperty('--p', 0);
     ScrollTrigger.create({
       trigger: steps,
-      start: function () {
-        return vertical() ? 'top 78%' : 'top 96%';
-      },
-      end: function () {
-        return vertical() ? 'bottom 55%' : 'bottom 40%';
-      },
+      start: 'top 70%',
+      end: 'bottom 75%',
       scrub: 0.4,
       onUpdate: function (self) {
-        steps.style.setProperty('--p', self.progress);
-        items.forEach(function (step, i) {
-          step.classList.toggle(
-            'lit',
-            self.progress >= (i + 0.5) / items.length
-          );
-        });
+        setProgress(self.progress);
       },
     });
   }
 
-  function initTrail() {
-    var trail = document.querySelector('.hero-trail');
-    if (!trail) return;
-    var traces = Array.prototype.slice.call(
-      trail.querySelectorAll('.trace')
-    );
-    var lit = trail.querySelector('[data-node="2"]');
-    var next = trail.querySelector('[data-node="3"]');
-    if (!traces.length || !lit || !next) return;
-    var facts2 = lit.querySelectorAll('.trail-fact');
-    var facts3 = next.querySelectorAll('.trail-fact');
-
-    var lens = traces.map(function (p) {
-      return p.getTotalLength() || 1;
-    });
-    traces.forEach(function (p, i) {
-      gsap.set(p, { strokeDasharray: lens[i] });
-    });
-
-    function reset() {
-      lit.classList.remove('is-lit');
-      next.classList.remove('is-lit');
-      gsap.set([facts2, facts3], { autoAlpha: 0, y: 6 });
+  function initHeroIntro() {
+    if (!hasIntro) return;
+    var hero = document.getElementById('top');
+    var intro = document.getElementById('intro');
+    var inner = hero.querySelector('.hero-inner');
+    function all(sel) {
+      return Array.prototype.slice.call(hero.querySelectorAll(sel));
     }
-    reset();
-
-    var tl = gsap.timeline({
-      repeat: -1,
-      repeatDelay: 3.4,
-      delay: 0.6,
-      onRepeat: reset,
+    var sheets = all('.sheet');
+    var caps = all('.intro-cap');
+    var title = SplitText.create(inner.querySelector('.hero-title'), {
+      type: 'words',
     });
-    tl.fromTo(
-      traces[0],
-      { strokeDashoffset: lens[0] },
-      { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }
-    )
-      .call(function () {
-        lit.classList.add('is-lit');
-      })
-      .to(facts2, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.16,
-        ease: 'power2.out',
-      })
-      .fromTo(
-        traces[1],
-        { strokeDashoffset: lens[1] },
-        { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' },
-        '+=0.2'
-      )
-      .call(function () {
-        next.classList.add('is-lit');
-      })
-      .to(facts3, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.16,
-        ease: 'power2.out',
+    function k(el) {
+      return Number(el.getAttribute('data-k'));
+    }
+    function spread() {
+      var w = sheets[2].offsetWidth;
+      return w * (window.innerWidth <= 640 ? 0.84 : 1.06);
+    }
+    function fanX(i, el) {
+      return k(el) * spread();
+    }
+    function showNav(progress) {
+      docEl.classList.toggle('intro-done', progress > 0.8);
+    }
+    var core = intro.querySelector('.intro-core');
+    var coreLogo = core.querySelector('img');
+    var navLogo = nav.querySelector('.nav-logo img');
+    function dockScale() {
+      return (navLogo.offsetWidth * 0.9) / coreLogo.offsetWidth;
+    }
+    function dockX() {
+      return (
+        navLogo.getBoundingClientRect().left +
+        navLogo.offsetWidth * 0.45 -
+        core.getBoundingClientRect().left
+      );
+    }
+    function dockY() {
+      return navH / 2 - core.offsetTop;
+    }
+    gsap.matchMedia().add(introQuery, function () {
+      gsap.set(coreLogo, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+      var st;
+      var tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: function () {
+            return '+=' + Math.round(window.innerHeight * 3.2);
+          },
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onRefresh: function (self) {
+            introEnd = self.end;
+            showNav(self.progress);
+          },
+          onUpdate: function (self) {
+            var ready = self.progress > 0.86;
+            showNav(self.progress);
+            inner.classList.toggle('is-ready', ready);
+          },
+        },
       });
-  }
+      st = tl.scrollTrigger;
+      introEnd = st.end;
 
-  function initCircuits() {
-    document.querySelectorAll('.circuit').forEach(function (svg) {
-      var paths = svg.querySelectorAll('.draw');
-      paths.forEach(function (p) {
-        var len = p.getTotalLength();
-        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        gsap.to(p, {
-          strokeDashoffset: 0,
-          duration: 1.8,
-          ease: 'power2.out',
-          scrollTrigger: revealTrigger(svg, 'top 92%'),
-        });
-      });
-      gsap.from(svg.querySelectorAll('.node'), {
-        scale: 0,
-        transformOrigin: 'center',
-        duration: 0.5,
-        stagger: 0.15,
-        delay: 1.2,
-        ease: 'back.out(2)',
-        scrollTrigger: revealTrigger(svg, 'top 92%'),
-      });
+      tl.to('.intro-hint', { opacity: 0, duration: 0.3 }, 0.1)
+        .fromTo(
+          sheets,
+          {
+            x: function (i, el) {
+              return k(el) * 9;
+            },
+            y: function (i, el) {
+              return k(el) * -5;
+            },
+            rotation: function (i, el) {
+              return k(el) * 4;
+            },
+          },
+          {
+            x: fanX,
+            y: function (i, el) {
+              return k(el) * k(el) * 14;
+            },
+            rotation: function (i, el) {
+              return k(el) * 4;
+            },
+            duration: 1.8,
+            ease: 'power2.inOut',
+          },
+          0.2
+        )
+        .to(caps[0], { opacity: 0, y: -24, duration: 0.5 }, 1.2)
+        .fromTo(
+          caps[1],
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          1.7
+        )
+        .to(all('.hit-read'), { opacity: 1, duration: 0.3, stagger: 0.18 }, 1.9)
+        .to(caps[1], { opacity: 0, y: -24, duration: 0.5 }, 3.3)
+        .fromTo(
+          caps[2],
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          3.7
+        )
+        .fromTo(
+          '.intro-beam',
+          {
+            x: function () {
+              return spread() * -2.6;
+            },
+          },
+          {
+            x: function () {
+              return spread() * 2.6;
+            },
+            duration: 1.4,
+          },
+          3.6
+        )
+        .to('.intro-beam', { opacity: 1, duration: 0.2 }, 3.6)
+        .to('.intro-beam', { opacity: 0, duration: 0.2 }, 4.8)
+        .to(all('.hit-ok'), { opacity: 1, duration: 0.2, stagger: 0.22 }, 3.9)
+        .to(
+          sheets,
+          {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 0.2,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'power3.in',
+          },
+          5.1
+        )
+        .fromTo(
+          '.intro-core img',
+          { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.5)' },
+          5.8
+        )
+        .fromTo(
+          '.intro-ring',
+          { opacity: 1, scale: 0.4 },
+          { opacity: 0, scale: 3, duration: 1.2, ease: 'power1.out' },
+          5.9
+        )
+        .to(
+          '.intro-wires path',
+          { strokeDashoffset: 0, opacity: 0.7, duration: 1, stagger: 0.08 },
+          5.9
+        )
+        .to(
+          '.intro-circuit path',
+          { strokeDashoffset: 0, opacity: 0.7, duration: 1, stagger: 0.08 },
+          5.9
+        )
+        .to(
+          '.intro-wires, .intro-circuit, .intro-caps, .intro-deck',
+          { autoAlpha: 0, duration: 0.6 },
+          6.8
+        )
+        .to(
+          coreLogo,
+          {
+            x: dockX,
+            y: dockY,
+            scale: dockScale,
+            duration: 0.8,
+            ease: 'power2.inOut',
+          },
+          6.9
+        )
+        .to(intro, { autoAlpha: 0, duration: 0.3 }, 7.95)
+        .set(inner, { opacity: 1 }, 7.5)
+        .fromTo(
+          title.words,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, stagger: 0.14 },
+          7.5
+        )
+        .fromTo(
+          all('.hero-subtitle, .hero-actions'),
+          { opacity: 0 },
+          { opacity: 1, duration: 0.6, stagger: 0.18 },
+          7.7
+        )
+        .to({}, { duration: 1.2 });
+
+      function onFocus() {
+        if (st.progress >= 0.86) return;
+        navLock = true;
+        if (lenis) lenis.scrollTo(st.end, { duration: 1.4 });
+        else window.scrollTo({ top: st.end, behavior: 'smooth' });
+      }
+      inner.addEventListener('focusin', onFocus);
+      return function () {
+        introEnd = 0;
+        docEl.classList.add('intro-done');
+        inner.removeEventListener('focusin', onFocus);
+      };
     });
   }
 
@@ -895,7 +955,7 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 
   (function () {
-    if (!location.hash || document.getElementById('preloader')) return;
+    if (!location.hash) return;
     var target = document.querySelector(location.hash);
     if (!target) return;
     function jump() {

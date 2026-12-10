@@ -30,48 +30,18 @@
   }
 }
 @media (max-width: 980px) {
+  .faq-block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .faq-block .faq-head {
+    position: static;
+  }
   .hero-inner {
-    grid-template-columns: 1fr;
     padding: 0 0 40px;
   }
-  .hero-trail {
-    aspect-ratio: auto;
-    max-width: 520px;
-    margin-top: 40px;
-    padding-left: 26px;
-  }
-  .hero-trail::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 22px;
-    bottom: 22px;
-    width: 1px;
-    background: linear-gradient(180deg, var(--action), var(--accent));
-    opacity: 0.5;
-  }
   .nav-brand {
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .trail-svg {
-    display: none;
-  }
-  .trail-node[data-node='1'],
-  .trail-node[data-node='2'],
-  .trail-node[data-node='3'] {
-    position: static;
-    width: 100%;
-    left: auto;
-    top: auto;
-    margin-bottom: 14px;
-  }
-  .trail-node[data-node='3'] {
-    margin-bottom: 0;
-  }
-  .trail-head,
-  .trail-fact {
-    white-space: normal;
+    font-size: 16px;
   }
 }
 @media (max-width: 860px) {
@@ -84,42 +54,24 @@
   .footer-base {
     padding: 40px 5% 32px;
   }
-  .circuit-cta {
-    display: none;
-  }
   .hero {
     padding: 88px 0 0;
   }
   .hero-inner {
     width: 90%;
   }
-  .how-steps {
-    grid-template-columns: 1fr;
-    gap: 0;
-    text-align: left;
-  }
-  .how-line {
-    top: 0;
-    bottom: 0;
-    left: 31px;
-    right: auto;
-    width: 2px;
-    height: auto;
-  }
-  .how-line-fill {
-    transform: scaleY(var(--p, 0));
-    transform-origin: top center;
-  }
   .how-step {
-    display: flex;
-    gap: 20px;
-    text-align: left;
-    padding: 18px 0;
-    align-items: flex-start;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 12px;
   }
-  .how-num {
-    margin: 0;
-    flex-shrink: 0;
+  .how-art {
+    grid-column: 2;
+    width: 132px;
+  }
+  section.layer::before {
+    -webkit-mask-size: 200px 153px;
+    mask-size: 200px 153px;
   }
   .features-grid {
     grid-template-columns: 1fr;
@@ -167,13 +119,6 @@
   .plan-val {
     font-size: 60px;
   }
-  .cta-trust {
-    gap: 12px 20px;
-  }
-  .marquee-item {
-    font-size: 14px;
-    padding: 16px 20px 16px 0;
-  }
 }
 @media (max-width: 640px) {
   #nav {
@@ -181,10 +126,10 @@
     padding: 0 5%;
   }
   .nav-tagline {
-    font-size: 7px;
+    font-size: 8px;
   }
   .nav-logo img {
-    height: 22px;
+    height: 26px;
   }
   .nav-hamburger {
     gap: 4px;
@@ -230,6 +175,9 @@
   }
 }
 
+.hero {
+  padding-bottom: 32px;
+}
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -243,13 +191,5 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-  }
-  .preloader {
-    display: none !important;
   }
 }

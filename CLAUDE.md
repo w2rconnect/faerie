@@ -14,16 +14,15 @@ O produto é um CRM com IA para **correspondentes bancários** (financiamento im
 
 O app usa **azul → verde como gradiente**, não como duas cores separadas. Aparece em três lugares fixos:
 
-1. **CTA primária** — gradiente horizontal, texto branco
-2. **Borda superior do card** — barra de 3–4px no topo de cards de destaque
-3. **Divisor curto** — barra de ~80×3px sob parágrafos de introdução
+1. **Borda superior do card** — barra de 3–4px no topo de cards de destaque
+2. **Divisor curto** — barra de ~80×3px sob parágrafos de introdução
 
 ```css
 --brand-grad: linear-gradient(96deg, #5b8bff 0%, #2be38b 100%);
 --btn-grad:   linear-gradient(96deg, #3560e0 0%, #0d8355 100%);
 ```
 
-`--brand-grad` é traço e texto sobre fundo escuro. `--btn-grad` é fundo de CTA com texto branco.
+`--brand-grad` é traço sobre fundo escuro. `--btn-grad` ficou só em detalhes decorativos (marcadores, barras curtas). **CTA primária é chapada em `--text` com rótulo em `--bg`** (branca no escuro, escura nas seções claras), sem gradiente, e no título do hero a segunda frase é verde chapado (`--accent`) — decisão do usuário, não reverter.
 
 **São dois tokens porque um só não serve.** `--brand-grad` é claro de propósito — precisa contrastar com `#080c14` como traçado e como texto em `background-clip`. Como *fundo* de botão ele reprova feio: 3,2:1 no azul e 1,7:1 no verde contra texto branco. `--btn-grad` faz o mesmo movimento azul→verde com as duas pontas acima de 4,5:1 (5,4:1 e 4,8:1). Verificado por amostragem das paradas, não por estimativa.
 
@@ -36,8 +35,8 @@ Gradiente não interpola em `transition`. O hover da CTA escurece por `filter: b
 | Token | Cor | Significa | Onde |
 |---|---|---|---|
 | `--action` | `#5b8bff` escuro / `#2f56c9` claro | ação, sistema, o produto | links, hover de nav, traçados, ícones de processo |
-| `--btn-grad` | `#3560e0` → `#0d8355` | fundo de CTA primária (texto branco, pior ponto 4.8:1) | `.btn-primary`, `.nav-cta`, `.mob-btn-cta` |
-| `--btn` | `#3560e0` | mesma cor, chapada — rótulo, não ação | badges de plano em `conversion.css` |
+| `--text` / `--bg` | inverte com o tema | CTA primária (fundo `--text`, rótulo `--bg`) | `.btn-primary`, `.nav-cta`, `.mob-btn-cta` |
+| `--btn` | `#3560e0` | azul chapado de rótulo, não de ação | badges de plano em `conversion.css` |
 | `--accent` | `#2be38b` escuro / `#0b7b50` claro | confirmação, resultado, "feito" | checks, badges de status, números de ganho |
 | prata/metálico | — | a marca em si | logo |
 
@@ -47,24 +46,22 @@ Verde nunca significa "clicável". Azul nunca significa "concluído".
 
 ### Motivo da marca: documento → traçado → nó
 
-O logo é feito de traçados de circuito, nós e ícones de documento. Esse é o motivo estrutural da landing, não um enfeite. O hero implementa como **trilha do documento** (`.hero-trail`): `Envio de documentos` → `IA processando` → `Próximas etapas`, com o traço em gradiente que desenha na entrada e nós que acendem em sequência.
-
-Dentro dos nós a semântica de cor vale sem exceção: os três nós acendem em **azul** (`is-lit`) porque acender é o sistema trabalhando; o **verde** aparece só nos checks do nó 2, que são resultado consumado. As etapas do nó 3 usam anel azul vazado — check verde em etapa que ainda não aconteceu leria como mentira.
+O logo é feito de traçados de circuito, nós e ícones de documento. Esse é o motivo estrutural da landing, não um enfeite. No hero o motivo vive na introdução (documentos → traçados → logo); o hero em si fica só com título, texto e CTAs, sem trilha, marquee, eyebrow ou selos de confiança.
 
 Ao criar seção nova, prefira estender esse motivo a inventar uma metáfora visual nova.
 
 ### Padrões herdados do app
 
 - **Tipografia**: **Lato** (display) + **Open Sans** (corpo) — as mesmas que `w2rconnect.app` carrega. **JetBrains Mono** fica no papel técnico (eyebrow, trilha, endereço), onde o app não tem opinião. Não trocar por Inter/Space Grotesk/Geist: além de saturadas, não são as do produto. Lato não tem 500/600 — pedir esses pesos cai em 400.
-- **Eyebrow**: MAIÚSCULA, `letter-spacing: 0.16em`, mono, cor muted. Usado em `CRIAR CONTA`, `ACESSAR PLATAFORMA`, `.hero-eyebrow`, `.sec-eyebrow`.
+- **Eyebrow**: MAIÚSCULA, `letter-spacing: 0.16em`, mono, cor muted. Usado em `CRIAR CONTA`, `ACESSAR PLATAFORMA`, `.sec-eyebrow`.
 - **Ícones**: outline, stroke 1.3–1.5, `currentColor`, viewBox 16 ou 24. Em listas de feature, dentro de container quadrado arredondado com fundo tintado. **Nunca emoji como ícone.**
 - **Raios**: card 16–20px, botão/input 10–12px, pill 100px.
-- **Fundo escuro**: navy profundo com glow azul no topo e verde no canto inferior-esquerdo, textura de grid sutil.
+- **Fundo escuro**: navy profundo com glows de fundo só em tons de azul (verde fica para confirmação, nunca como brilho de fundo), textura de grid sutil.
 - **Rodapé de formulário**: ícone de cadeado + nota de segurança.
 
 ### Aberto / a resolver
 
-- **Assets de logo (resolvido).** `assets/logo.svg` é o símbolo W2R sozinho, em azul→verde, vetorial — é o que vai na nav (32px) e no rodapé (44px). `assets/home.svg` é o símbolo dentro do motivo de circuito e documentos: só legível a partir de ~90px, usado no preloader. O lockup com tagline em raster foi removido do repo — se precisar dele de novo, vem do brandkit, não da UI.
+- **Assets de logo (resolvido).** `assets/logo.svg` é o símbolo W2R sozinho, vetorial — é o que vai na nav (32px) e no rodapé (44px). O rodapé usa o mesmo fundo do hero (aura azul + grid de pontos), sem traçados nem selos de confiança. `assets/home.svg` (colorido, com circuito e documentos) está fora de uso na landing.
 - Ver `~/.claude/projects/.../memory/w2r-landing-pendencias.md` para o resto.
 
 ---
@@ -80,7 +77,7 @@ base.css → layout.css → hero.css → content.css → conversion.css → foot
 ```
 
 - Tokens vivem em `base.css`: `:root` (globais) + `.t-dark` / `.t-light` (por tema). **Componente novo não tem hex hardcoded.**
-- Cuidado com especificidade em override responsivo: `.trail-node[data-node='1']` (0,2,0) ganha de `.trail-node` (0,1,0). Se o mobile precisa sobrescrever um seletor com atributo, repita o atributo.
+- Cuidado com especificidade em override responsivo: um seletor com atributo (0,2,0) ganha da classe sozinha (0,1,0). Se o mobile precisa sobrescrevê-lo, repita o atributo.
 - **Uma só coluna de conteúdo: `max-width: 1280px` centralizado, dentro de `4%` de respiro.** Vale para `.section-inner`, `.hero-inner` e `.nav-inner`. Elemento fixo ou full-bleed que ignore isso desalinha visivelmente — a nav ficava 22px mais larga que o hero acima de 1391px. Verificado em 1200/1366/1440/1600/1920: 0.0px de diferença nas duas bordas.
 - Contraste mínimo 4.5:1 para texto normal, 3:1 para texto grande e elementos não-textuais. Verificar antes de commitar, não depois.
 
@@ -91,7 +88,7 @@ Um arquivo, IIFEs e funções nomeadas dentro de um `DOMContentLoaded`. GSAP + S
 **Progressive enhancement é obrigatório.** O CSS padrão mostra o **estado final**; o JS esconde e então anima. Se o GSAP não carregar, ou `prefers-reduced-motion` estiver ativo, a página fica completa e legível.
 
 ```css
-.js-anim .trail-fact { opacity: 0; visibility: hidden; }
+.js-anim .hero-inner { opacity: 0; }
 ```
 
 `.js-anim` é setada no `<head>`, antes do paint.
@@ -131,10 +128,10 @@ Playwright já está disponível (`npx playwright`). Rode do scratchpad, nunca d
 Viewports mínimos: 1440×900, 1366×768 (a dobra real), 390×844.
 
 ```js
-await page.goto(SITE + '?nointro', { waitUntil: 'networkidle' });
+await page.goto(SITE, { waitUntil: 'networkidle' });
 ```
 
-Query params úteis, já implementados: `?nointro` pula o preloader, `?noanim` desliga todas as animações.
+Query param útil, já implementado: `?noanim` desliga todas as animações.
 
 Checklist por rodada:
 

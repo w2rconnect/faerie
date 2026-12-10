@@ -504,7 +504,7 @@ a.doc-toc-label:hover {
   flex-shrink: 0;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.32);
-  border-top-color: var(--btn-ink);
+  border-top-color: currentColor;
 }
 .btn[aria-busy='true'] {
   pointer-events: none;
@@ -662,10 +662,6 @@ a.doc-toc-label:hover {
 .footer-slim .footer-base {
   padding: clamp(44px, 6vh, 68px) 4% clamp(28px, 4vh, 40px);
 }
-.footer-slim .footer-logo img {
-  height: 68px;
-}
-
 @media (max-width: 900px) {
   .form-shell {
     padding: 28px 22px;

@@ -46,6 +46,9 @@
         if (matchMedia('(min-width: 1024px)').matches) {
           document.documentElement.classList.add('js-cam');
         }
+        if (matchMedia('(min-height: 560px)').matches) {
+          document.documentElement.classList.add('intro-on');
+        }
       }
     </script>
     <script
@@ -69,23 +72,9 @@
   <body class="t-dark">
     <div class="grain" aria-hidden="true"></div>
 
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <img
-        class="pre-logo"
-        src="assets/home.svg"
-        alt=""
-        width="449"
-        height="326"
-      />
-      <div class="pre-line"><span id="preFill"></span></div>
-      <div class="pre-count">
-        <span>carregando sistema</span><strong id="preCount">0%</strong>
-      </div>
-    </div>
-
     <div class="scroll-progress" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="skip-link" href="#beneficios">Pular para o conteúdo</a>
 
     <nav id="nav">
       <div class="nav-inner">
@@ -162,12 +151,122 @@
     </div>
 
     <section class="hero t-dark" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="intro-aura"><i></i><i></i></div>
+        <div class="intro-grid"></div>
+      </div>
+      <div class="hero-intro" id="intro">
+        <div class="intro-deck" aria-hidden="true">
+          <div class="sheet" data-k="-2">
+            <div class="sheet-face">
+              <span class="sheet-icon"
+                ><svg viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11zM2.5 6h11M6.5 6v7.5"/></svg></span
+              >
+              <strong>IRPF</strong>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <div class="sheet-hit">
+                <i class="hit-read"></i><i class="hit-ok"></i>
+                <small>CPF</small><span>000.000.000-00</span>
+              </div>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <em>irpf.pdf</em>
+            </div>
+          </div>
+          <div class="sheet" data-k="-1">
+            <div class="sheet-face">
+              <span class="sheet-icon"
+                ><svg viewBox="0 0 16 16"><path d="M2 3.5h12v9H2zM4 10.5c.4-1.4 3-1.4 3.4 0M9.4 6.6h2.8M9.4 9.4h2.8"/><circle cx="5.7" cy="7" r="1.2"/></svg></span
+              >
+              <strong>Habilitação</strong>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <div class="sheet-hit">
+                <i class="hit-read"></i><i class="hit-ok"></i>
+                <small>CPF</small><span>000.000.000-00</span>
+              </div>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <em>cnh.jpg</em>
+            </div>
+          </div>
+          <div class="sheet" data-k="0">
+            <div class="sheet-face">
+              <span class="sheet-icon"
+                ><svg viewBox="0 0 16 16"><path d="M9.2 1.8H4.6A1.6 1.6 0 0 0 3 3.4v9.2a1.6 1.6 0 0 0 1.6 1.6h6.8a1.6 1.6 0 0 0 1.6-1.6V5.6L9.2 1.8ZM9.2 1.8v3.8H13M5.6 8.6h4.8M5.6 11h3"/></svg></span
+              >
+              <strong>Matrícula</strong>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <div class="sheet-hit">
+                <i class="hit-read"></i><i class="hit-ok"></i>
+                <small>CPF</small><span>000.000.000-00</span>
+              </div>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <em>matricula.pdf</em>
+            </div>
+          </div>
+          <div class="sheet" data-k="1">
+            <div class="sheet-face">
+              <span class="sheet-icon"
+                ><svg viewBox="0 0 16 16"><path d="M3.5 2h9v12l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1zM5.8 5.4h4.4M5.8 8h4.4"/></svg></span
+              >
+              <strong>Holerite</strong>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <div class="sheet-hit">
+                <i class="hit-read"></i><i class="hit-ok"></i>
+                <small>CPF</small><span>000.000.000-00</span>
+              </div>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <em>holerite.pdf</em>
+            </div>
+          </div>
+          <div class="sheet" data-k="2">
+            <div class="sheet-face">
+              <span class="sheet-icon"
+                ><svg viewBox="0 0 16 16"><path d="M2.5 7.5 8 2.8l5.5 4.7M4 6.8v6.4h8V6.8M6.6 13.2V9.6h2.8v3.6"/></svg></span
+              >
+              <strong>Residência</strong>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <div class="sheet-hit">
+                <i class="hit-read"></i><i class="hit-ok"></i>
+                <small>CPF</small><span>000.000.000-00</span>
+              </div>
+              <i class="sheet-line"></i><i class="sheet-line short"></i>
+              <em>comprovante.pdf</em>
+            </div>
+          </div>
+          <span class="intro-beam"></span>
+        </div>
+        <div class="intro-core" aria-hidden="true">
+          <span class="intro-ring"></span>
+          <svg class="intro-wires" viewBox="-660 -200 1320 400">
+            <path pathLength="1" d="M-163-14h-87q-18 0-18-18v-70q0-18-18-18h-300" />
+            <path pathLength="1" d="M-153 14h-77q-18 0-18 18v60q0 18-18 18h-380" />
+            <path pathLength="1" d="M186-14h60q18 0 18-18v-100q0-18 18-18h290" />
+            <path pathLength="1" d="M170 14h160q18 0 18 18v80q0 18 18 18h260" />
+            <path pathLength="1" d="M0-84v-96" />
+          </svg>
+          <svg class="intro-circuit" viewBox="-330 -180 660 360">
+            <path pathLength="1" d="M-163-14h-52q-18 0-18-18v-60q0-18-18-18h-70" />
+            <path pathLength="1" d="M-153 14h-42q-18 0-18 18v52q0 18-18 18h-80" />
+            <path pathLength="1" d="M186-14h40q18 0 18-18v-96q0-18 18-18h58" />
+            <path pathLength="1" d="M170 14h50q18 0 18 18v78q0 18 18 18h66" />
+            <path pathLength="1" d="M0-84v-80" />
+          </svg>
+          <img src="assets/logo.svg" alt="" width="375" height="175" />
+        </div>
+        <div class="intro-caps">
+          <p class="intro-cap">
+            Todo financiamento começa com <em>uma pilha de documentos.</em>
+          </p>
+          <p class="intro-cap">
+            E o mesmo dado é digitado <em>de novo, e de novo.</em>
+          </p>
+          <p class="intro-cap">A IA lê tudo <em>e organiza o processo.</em></p>
+        </div>
+        <div class="intro-foot">
+          <span class="intro-hint">Role para continuar</span>
+        </div>
+      </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="hero-eyebrow" data-intro>
-            <span class="node"></span>IA para correspondentes bancários
-          </div>
           <h1 class="hero-title">
             Menos cadastro.<br /><em>Mais contratos fechados.</em>
           </h1>
@@ -197,199 +296,13 @@
                 /></svg
             ></a>
           </div>
-          <div class="hero-trust" data-intro>
-            <div class="trust-badge">
-              <span class="sq"></span>Criado por correspondentes bancários
-            </div>
-            <div class="trust-badge">
-              <span class="sq"></span>7 dias grátis, sem cartão
-            </div>
-          </div>
         </div>
 
-        <div class="hero-trail" data-intro aria-hidden="true">
-          <svg class="trail-svg" viewBox="0 0 520 475" fill="none">
-            <defs>
-              <linearGradient
-                id="trailGrad"
-                gradientUnits="userSpaceOnUse"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="475"
-              >
-                <stop offset="0" stop-color="#5b8bff" />
-                <stop offset="0.55" stop-color="#49b8c4" />
-                <stop offset="1" stop-color="#2be38b" />
-              </linearGradient>
-            </defs>
-            <path class="stub" d="M360 110 H430 Q446 110 446 94 V78" />
-            <circle class="pin" cx="446" cy="72" r="3.5" />
-            <path class="stub" d="M186 310 H120 Q104 310 104 294 V278" />
-            <circle class="pin" cx="104" cy="272" r="3.5" />
-            <path class="trace" d="M250 45 H340 Q360 45 360 65 V200" />
-            <path
-              class="trace"
-              d="M240 270 V294 Q240 310 224 310 H186 Q170 310 170 326 V360"
-            />
-          </svg>
-
-          <div class="trail-node" data-node="1">
-            <div class="trail-head">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M8 10.6V2.6" />
-                <path d="M4.8 5.8 8 2.6l3.2 3.2" />
-                <path
-                  d="M2.6 10.6v1.8a1.4 1.4 0 0 0 1.4 1.4h8a1.4 1.4 0 0 0 1.4-1.4v-1.8"
-                />
-              </svg>
-              Envio de documentos
-            </div>
-            <div class="trail-file">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M9.2 1.8H4.6A1.6 1.6 0 0 0 3 3.4v9.2a1.6 1.6 0 0 0 1.6 1.6h6.8a1.6 1.6 0 0 0 1.6-1.6V5.6L9.2 1.8Z"
-                />
-                <path d="M9.2 1.8v3.8H13" />
-              </svg>
-              matricula.pdf
-            </div>
-            <div class="trail-file">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M9.2 1.8H4.6A1.6 1.6 0 0 0 3 3.4v9.2a1.6 1.6 0 0 0 1.6 1.6h6.8a1.6 1.6 0 0 0 1.6-1.6V5.6L9.2 1.8Z"
-                />
-                <path d="M9.2 1.8v3.8H13" />
-              </svg>
-              irpf.pdf
-            </div>
-            <div class="trail-meta">+3 arquivos · 8,4 MB enviados</div>
-          </div>
-
-          <div class="trail-node is-lit" data-node="2">
-            <div class="trail-head">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.6" />
-                <path
-                  d="M6.6 1.8v2.4M9.4 1.8v2.4M6.6 11.8v2.4M9.4 11.8v2.4M1.8 6.6h2.4M1.8 9.4h2.4M11.8 6.6h2.4M11.8 9.4h2.4"
-                />
-              </svg>
-              IA processando
-            </div>
-            <div class="trail-fact"><i class="ok">✓</i>Registros criados</div>
-            <div class="trail-fact">
-              <i class="ok">✓</i>Arquivos organizados nas pastas
-            </div>
-            <div class="trail-fact">
-              <i class="ok">✓</i>Imóvel e renda analisados
-            </div>
-          </div>
-
-          <div class="trail-node is-lit" data-node="3">
-            <div class="trail-head">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M6.2 4.2h7.2M6.2 8h7.2M6.2 11.8h7.2" />
-                <path d="M3 4.2h.01M3 8h.01M3 11.8h.01" />
-              </svg>
-              Próximas etapas
-            </div>
-            <div class="trail-fact"><i class="next"></i>Gerar formulários</div>
-            <div class="trail-fact">
-              <i class="next"></i>Transferir para o banco
-            </div>
-            <div class="trail-fact">
-              <i class="next"></i>Concluir o processo
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <div class="marquee-item">
-              <span class="sq"></span>IA lê matrículas em segundos
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Zero redigitação
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Contratos gerados em 1 clique
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Extensão para sistemas Caixa
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>7 dias grátis sem cartão
-            </div>
-          </div>
-          <div class="marquee-group">
-            <div class="marquee-item">
-              <span class="sq"></span>IA lê matrículas em segundos
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Zero redigitação
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Contratos gerados em 1 clique
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>Extensão para sistemas Caixa
-            </div>
-            <div class="marquee-item">
-              <span class="sq"></span>7 dias grátis sem cartão
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <section class="t-light" id="beneficios">
+    <section class="t-light layer" id="beneficios">
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -555,7 +468,7 @@
       </div>
     </section>
 
-    <section class="t-dark" id="produto">
+    <section class="t-dark layer" id="produto">
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -1020,7 +933,7 @@
       </div>
     </section>
 
-    <section class="t-light" id="funcionalidades">
+    <section class="t-light layer" id="funcionalidades">
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -1041,55 +954,71 @@
           </div>
           <div class="how-step">
             <div class="how-num">01</div>
-            <div>
+            <div class="how-text">
               <h3>Documentos no chat</h3>
-              <p>
-                Matrícula, CNH e comprovantes vão direto no assistente. A
-                leitura começa no envio.
-              </p>
+              <p>Matrícula, CNH e comprovantes vão direto no assistente. A leitura começa no envio.</p>
             </div>
+            <svg class="how-art" viewBox="0 0 160 112" aria-hidden="true">
+              <path class="ink" pathLength="1" d="M46 12h46l22 22v66H46z" />
+              <path class="ink" pathLength="1" d="M92 12v22h22" />
+              <path class="ink" pathLength="1" d="M60 52h40M60 66h40M60 80h24" />
+              <path class="ink go" pathLength="1" d="M134 88V44M122 56l12-12 12 12" />
+            </svg>
           </div>
           <div class="how-step">
             <div class="how-num">02</div>
-            <div>
+            <div class="how-text">
               <h3>Cadastro conferido</h3>
-              <p>
-                Imóvel, compradores e vendedores chegam preenchidos. Você
-                revisa, não digita.
-              </p>
+              <p>Imóvel, compradores e vendedores chegam preenchidos. Você revisa, não digita.</p>
             </div>
+            <svg class="how-art" viewBox="0 0 160 112" aria-hidden="true">
+              <path class="ink" pathLength="1" d="M24 14h112v84H24z" />
+              <path class="ink" pathLength="1" d="M38 34h58M38 56h58M38 78h58" />
+              <path class="ink ok" pathLength="1" d="M110 34l5 5 10-10" />
+              <path class="ink ok" pathLength="1" d="M110 56l5 5 10-10" />
+              <path class="ink ok" pathLength="1" d="M110 78l5 5 10-10" />
+            </svg>
           </div>
           <div class="how-step">
             <div class="how-num">03</div>
-            <div>
+            <div class="how-text">
               <h3>Contrato gerado</h3>
-              <p>
-                Partes ligadas no diagrama e o contrato sai com a qualificação
-                pronta.
-              </p>
+              <p>Partes ligadas no diagrama e o contrato sai com a qualificação pronta.</p>
             </div>
+            <svg class="how-art" viewBox="0 0 160 112" aria-hidden="true">
+              <path class="ink" pathLength="1" d="M14 18h34v26H14zM14 68h34v26H14z" />
+              <path class="ink go" pathLength="1" d="M48 31h20q10 0 10 10v5q0 10 10 10h12M48 81h20q10 0 10-10v-5q0-10 10-10" />
+              <path class="ink" pathLength="1" d="M100 24h30l16 16v48h-46z" />
+              <path class="ink ok" pathLength="1" d="M110 62l8 8 16-16" />
+            </svg>
           </div>
           <div class="how-step">
             <div class="how-num">04</div>
-            <div>
+            <div class="how-text">
               <h3>Dados no banco</h3>
-              <p>
-                A extensão leva o que você conferiu ao formulário do banco. Sem
-                redigitar.
-              </p>
+              <p>A extensão leva o que você conferiu ao formulário do banco. Sem redigitar.</p>
             </div>
+            <svg class="how-art" viewBox="0 0 160 112" aria-hidden="true">
+              <path class="ink" pathLength="1" d="M12 32h40v48H12zM22 46h20M22 58h20" />
+              <path class="ink go" pathLength="1" d="M62 56h30M82 46l10 10-10 10" />
+              <path class="ink" pathLength="1" d="M102 44l23-18 23 18zM106 52v32M125 52v32M144 52v32M100 92h50" />
+            </svg>
           </div>
           <div class="how-step">
             <div class="how-num">05</div>
-            <div>
+            <div class="how-text">
               <h3>Registro acompanhado</h3>
-              <p>
-                Protocolo, prenotação e datas ficam no processo até a conclusão.
-              </p>
+              <p>Protocolo, prenotação e datas ficam no processo até a conclusão.</p>
             </div>
+            <svg class="how-art" viewBox="0 0 160 112" aria-hidden="true">
+              <path class="ink" pathLength="1" d="M30 22h100v76H30zM30 44h100" />
+              <path class="ink" pathLength="1" d="M54 12v20M106 12v20" />
+              <path class="ink" pathLength="1" d="M46 62h24M46 78h40" />
+              <path class="ink ok" pathLength="1" d="M98 72l8 8 16-18" />
+            </svg>
           </div>
         </div>
-        <header class="sec-head center part-head" data-reveal>
+        <header class="sec-head center part-head">
           <h3 class="sec-title">
             O que o sistema faz <em>em cada processo</em>
           </h3>
@@ -1174,7 +1103,7 @@
       </div>
     </section>
 
-    <section class="t-dark" id="planos">
+    <section class="t-dark layer" id="planos">
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -1335,7 +1264,7 @@
       </div>
     </section>
 
-    <section class="t-light" id="confianca">
+    <section class="t-light layer" id="confianca">
       <div class="section-inner">
         <header class="sec-head center">
           <div class="sec-eyebrow">
@@ -1538,7 +1467,8 @@
             </div>
           </div>
         </div>
-        <header class="sec-head center part-head" data-reveal>
+        <div class="faq-block">
+        <header class="sec-head part-head faq-head">
           <h3 class="sec-title">
             O que perguntam <em>antes de testar</em>
           </h3>
@@ -1663,7 +1593,8 @@
             </div>
           </details>
         </div>
-        <header class="sec-head center part-head" data-reveal>
+        </div>
+        <header class="sec-head center part-head">
           <h3 class="sec-title">Ficou <em>alguma dúvida?</em></h3>
           <p class="sec-desc">
             Tem uma pergunta, precisa de ajuda para usar o sistema ou quer uma
@@ -1688,27 +1619,11 @@
       </div>
     </section>
 
-    <footer class="footer t-dark">
-      <div class="footer-glow" aria-hidden="true"></div>
-      <svg
-        class="circuit circuit-cta"
-        viewBox="0 0 380 260"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          class="draw"
-          d="M10 250 L10 140 Q10 130 20 130 L120 130 Q130 130 130 120 L130 40 Q130 30 140 30 L260 30"
-          stroke-width="1.2"
-        />
-        <path
-          class="draw"
-          d="M70 250 L70 190 Q70 180 80 180 L190 180 Q200 180 200 170 L200 90 Q200 80 210 80 L330 80"
-          stroke-width="1.2"
-        />
-        <circle class="node" cx="260" cy="30" r="4" />
-        <circle class="node" cx="330" cy="80" r="4" />
-      </svg>
+    <footer class="footer t-dark layer">
+      <div class="footer-bg" aria-hidden="true">
+        <div class="intro-aura"><i></i><i></i></div>
+        <div class="intro-grid"></div>
+      </div>
       <div class="footer-cta">
         <div class="cta-inner">
           <div class="cta-eyebrow" data-gsap-ignore>
@@ -1742,50 +1657,15 @@
               ></a
             >
           </div>
-          <div class="cta-trust" data-gsap-ignore>
-            <div class="cta-trust-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 7l3.5 3.5L12 4"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-              >Acesso imediato
-            </div>
-            <div class="cta-trust-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 7l3.5 3.5L12 4"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-              >7 dias grátis, sem cartão
-            </div>
-            <div class="cta-trust-item">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 7l3.5 3.5L12 4"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-              >Cancele quando quiser
-            </div>
-          </div>
         </div>
       </div>
       <div class="footer-base">
         <div class="footer-logo">
           <img
-            src="assets/home.svg"
+            src="assets/logo.svg"
             alt=""
-            width="449"
-            height="326"
+            width="337"
+            height="175"
             loading="lazy"
           />
         </div>
