@@ -11,6 +11,7 @@
     'utm_id',
     'fbclid'
   ];
+  var CONSENT_PARAMS = ['fbclid', 'fbc', 'fbp'];
   var currentVisit = null;
 
   function readCookie(name) {
@@ -29,9 +30,22 @@
     }
   }
 
-  function saveVisit(visit) {
+  function keepConsented(params) {
+    var allowed = Object.assign({}, params);
+    if (!window.w2rConsent.isGranted()) {
+      CONSENT_PARAMS.forEach(function (name) {
+        delete allowed[name];
+      });
+    }
+    return allowed;
+  }
+
+  function saveVisit() {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(keepConsented(currentVisit))
+      );
     } catch {
       return;
     }
@@ -56,10 +70,12 @@
   }
 
   function attributionParams() {
-    return Object.assign({}, currentVisit, {
-      fbc: resolveFbc(),
-      fbp: readCookie('_fbp')
-    });
+    return keepConsented(
+      Object.assign({}, currentVisit, {
+        fbc: resolveFbc(),
+        fbp: readCookie('_fbp')
+      })
+    );
   }
 
   function decorateAppLink(event) {
@@ -67,6 +83,9 @@
     if (!link || link.hostname !== APP_HOST) return;
     var url = new URL(link.href);
     var params = attributionParams();
+    CONSENT_PARAMS.forEach(function (name) {
+      url.searchParams.delete(name);
+    });
     Object.keys(params).forEach(function (name) {
       if (params[name]) url.searchParams.set(name, params[name]);
     });
@@ -76,11 +95,12 @@
   var arrivingVisit = visitFromUrl();
   if (Object.keys(arrivingVisit).length) {
     currentVisit = arrivingVisit;
-    saveVisit(currentVisit);
+    saveVisit();
   } else {
     currentVisit = loadVisit();
   }
 
+  document.addEventListener('w2r:consent-change', saveVisit);
   document.addEventListener('pointerdown', decorateAppLink, true);
   document.addEventListener('click', decorateAppLink, true);
 })();
